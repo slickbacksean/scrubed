@@ -1,12 +1,9 @@
-import { TenantUserRole } from '@sb/webapp-api-client';
 import { Link } from '@sb/webapp-core/components/buttons';
-import { Alert, AlertDescription, AlertTitle } from '@sb/webapp-core/components/ui/alert';
 import { buttonVariants } from '@sb/webapp-core/components/ui/button';
 import { Separator } from '@sb/webapp-core/components/ui/separator';
 import { useGenerateLocalePath, useMediaQuery } from '@sb/webapp-core/hooks';
 import { cn } from '@sb/webapp-core/lib/utils';
 import { media } from '@sb/webapp-core/theme';
-import { TenantRoleAccess } from '@sb/webapp-tenants/components/tenantRoleAccess';
 import { useGenerateTenantPath } from '@sb/webapp-tenants/hooks';
 import { X } from 'lucide-react';
 import { HTMLAttributes, useCallback, useContext } from 'react';
@@ -96,69 +93,25 @@ export const Sidebar = (props: HTMLAttributes<HTMLDivElement>) => {
                 </Link>
               </RoleAccess>
 
-              <TenantRoleAccess allowedRoles={[TenantUserRole.OWNER, TenantUserRole.ADMIN]}>
-                <Link
-                  className={menuItemClassName}
-                  to={generateTenantPath(RoutesConfig.finances.paymentConfirm)}
-                  onClick={closeSidebar}
-                  navLink
-                >
-                  <FormattedMessage defaultMessage="Payments" id="Home / payments link" />
-                </Link>
-              </TenantRoleAccess>
-
-              <TenantRoleAccess allowedRoles={[TenantUserRole.OWNER, TenantUserRole.ADMIN]}>
-                <Link
-                  className={menuItemClassName}
-                  to={generateTenantPath(RoutesConfig.subscriptions.index)}
-                  onClick={closeSidebar}
-                  navLink
-                >
-                  <FormattedMessage defaultMessage="Subscriptions" id="Home / subscriptions link" />
-                </Link>
-              </TenantRoleAccess>
-
               <RoleAccess>
                 <Link
                   className={menuItemClassName}
-                  to={generateLocalePath(RoutesConfig.saasIdeas)}
+                  to={generateTenantPath(RoutesConfig.scan)}
                   onClick={closeSidebar}
                   navLink
                 >
-                  <FormattedMessage defaultMessage="OpenAI Integration" id="Home / openai integration link" />
+                  <FormattedMessage defaultMessage="Scan" id="Sidebar / scan link" />
                 </Link>
               </RoleAccess>
 
               <RoleAccess>
                 <Link
                   className={menuItemClassName}
-                  to={generateLocalePath(RoutesConfig.demoItems)}
+                  to={generateTenantPath(RoutesConfig.settings)}
                   onClick={closeSidebar}
                   navLink
                 >
-                  <FormattedMessage defaultMessage="Content items" id="Home / content items link" />
-                </Link>
-              </RoleAccess>
-
-              <RoleAccess>
-                <Link
-                  className={menuItemClassName}
-                  to={generateLocalePath(RoutesConfig.documents)}
-                  onClick={closeSidebar}
-                  navLink
-                >
-                  <FormattedMessage defaultMessage="Documents" id="Home / documents link" />
-                </Link>
-              </RoleAccess>
-
-              <RoleAccess>
-                <Link
-                  className={menuItemClassName}
-                  to={generateTenantPath(RoutesConfig.crudDemoItem.list)}
-                  onClick={closeSidebar}
-                  navLink
-                >
-                  <FormattedMessage defaultMessage="CRUD" id="Home / CRUD link" />
+                  <FormattedMessage defaultMessage="Settings" id="Sidebar / settings link" />
                 </Link>
               </RoleAccess>
 
@@ -173,19 +126,8 @@ export const Sidebar = (props: HTMLAttributes<HTMLDivElement>) => {
                 </Link>
               </RoleAccess>
 
-              <TenantRoleAccess allowedRoles={[TenantUserRole.OWNER, TenantUserRole.ADMIN]}>
-                <Link
-                  className={menuItemClassName}
-                  to={generateTenantPath(RoutesConfig.tenant.settings.members)}
-                  onClick={closeSidebar}
-                  navLink
-                >
-                  <FormattedMessage defaultMessage="Organization settings" id="Home / organization settings" />
-                </Link>
-              </TenantRoleAccess>
-
               <p className="my-2 ml-2 mt-4 text-sm text-muted-foreground">
-                <FormattedMessage defaultMessage="Static pages" id="Sidebar / static pages" />
+                <FormattedMessage defaultMessage="Legal" id="Sidebar / legal" />
               </p>
 
               <Link
@@ -206,28 +148,6 @@ export const Sidebar = (props: HTMLAttributes<HTMLDivElement>) => {
                 <FormattedMessage defaultMessage="Terms and conditions" id="Home / t&c link" />
               </Link>
             </nav>
-            <Alert variant="info">
-              <AlertTitle className="text-sm">
-                SaaS Boilerplate by{' '}
-                <a href="https://apptension.com" target="_blank" rel="noreferrer">
-                  Apptension
-                </a>
-              </AlertTitle>
-              <AlertDescription>
-                <a
-                  target="_blank"
-                  className="underline"
-                  href="https://github.com/apptension/saas-boilerplate"
-                  rel="noreferrer"
-                >
-                  GitHub repository
-                </a>
-                <br />
-                <a target="_blank" className="underline" href="https://docs.demo.saas.apptoku.com/" rel="noreferrer">
-                  Documentation
-                </a>
-              </AlertDescription>
-            </Alert>
           </div>
           <nav className="-mx-2 flex flex-col gap-y-1 px-6 pb-2">
             {!isDesktop && (

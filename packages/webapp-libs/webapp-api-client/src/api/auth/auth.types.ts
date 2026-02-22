@@ -7,4 +7,5 @@ export enum Role {
 export enum OAuthProvider {
   Google = 'google-oauth2',
   Facebook = 'facebook',
+  LinkedIn = 'linkedin-oauth2',
 }

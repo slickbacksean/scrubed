@@ -1,4 +1,4 @@
- 
+/* eslint-disable */
 import * as types from './graphql';
 import { TypedDocumentNode as DocumentNode } from '@graphql-typed-document-node/core';
 
@@ -13,6 +13,13 @@ import { TypedDocumentNode as DocumentNode } from '@graphql-typed-document-node/
  * Therefore it is highly recommended to use the babel or swc plugin for production.
  */
 const documents = {
+    "\n  query scrubedAccountsQuery {\n    scrubedAccounts {\n      id\n      platform\n      handle\n      connectedAt\n    }\n  }\n": types.ScrubedAccountsQueryDocument,
+    "\n  query scrubedUsageQuery {\n    scrubedUsage {\n      postsScanned\n      postsDeleted\n      riskAvg\n    }\n  }\n": types.ScrubedUsageQueryDocument,
+    "\n  query scrubedScanQuery($scanId: ID!) {\n    scrubedScan(scanId: $scanId) {\n      id\n      status\n      createdAt\n      completedAt\n      account {\n        id\n        platform\n        handle\n      }\n      posts {\n        id\n        platformPostId\n        text\n        engagementCount\n        postedAt\n        riskScore\n        flagged\n        deletedAt\n      }\n    }\n  }\n": types.ScrubedScanQueryDocument,
+    "\n  query scrubedDeletionsQuery {\n    scrubedDeletions {\n      id\n      status\n      attemptedAt\n      succeededAt\n      errorMsg\n      post {\n        id\n        platformPostId\n        text\n        riskScore\n      }\n    }\n  }\n": types.ScrubedDeletionsQueryDocument,
+    "\n  mutation connectScrubedAccountMutation($platform: String!, $oauthCode: String!) {\n    connectScrubedAccount(platform: $platform, oauthCode: $oauthCode) {\n      account {\n        id\n        platform\n        handle\n        connectedAt\n      }\n    }\n  }\n": types.ConnectScrubedAccountMutationDocument,
+    "\n  mutation startScrubedScanMutation($accountId: ID!) {\n    startScrubedScan(accountId: $accountId) {\n      scan {\n        id\n        status\n        createdAt\n      }\n    }\n  }\n": types.StartScrubedScanMutationDocument,
+    "\n  mutation queueScrubedDeletionsMutation($postIds: [ID]!) {\n    queueScrubedDeletions(postIds: $postIds) {\n      ok\n      deletions {\n        id\n        status\n        post {\n          id\n        }\n      }\n    }\n  }\n": types.QueueScrubedDeletionsMutationDocument,
     "\n  fragment pageCursorsFragment on PageCursors {\n    around {\n      cursor\n      isCurrent\n      page\n    }\n    first {\n      cursor\n      isCurrent\n      page\n    }\n    last {\n      cursor\n      isCurrent\n      page\n    }\n    next {\n      cursor\n      isCurrent\n      page\n    }\n    previous {\n      cursor\n      isCurrent\n      page\n    }\n  }\n": types.PageCursorsFragmentFragmentDoc,
     "\n  query pagedPaginationListTestQuery($first: Int, $after: String, $last: Int, $before: String) {\n    allCrudDemoItems(first: $first, after: $after, last: $last, before: $before) {\n      edges {\n        node {\n          id\n        }\n      }\n      pageCursors {\n        around {\n          cursor\n          isCurrent\n          page\n        }\n        first {\n          cursor\n          isCurrent\n          page\n        }\n        last {\n          cursor\n          isCurrent\n          page\n        }\n        next {\n          cursor\n          isCurrent\n          page\n        }\n        previous {\n          cursor\n          isCurrent\n          page\n        }\n      }\n    }\n  }\n": types.PagedPaginationListTestQueryDocument,
     "\n  query paginationListTestQuery($first: Int, $after: String, $last: Int, $before: String) {\n    allNotifications(first: $first, after: $after, last: $last, before: $before) {\n      edges {\n        node {\n          id\n        }\n      }\n      pageInfo {\n        startCursor\n        endCursor\n        hasPreviousPage\n        hasNextPage\n      }\n    }\n  }\n": types.PaginationListTestQueryDocument,
@@ -105,6 +112,34 @@ const documents = {
  */
 export function gql(source: string): unknown;
 
+/**
+ * The gql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
+ */
+export function gql(source: "\n  query scrubedAccountsQuery {\n    scrubedAccounts {\n      id\n      platform\n      handle\n      connectedAt\n    }\n  }\n"): (typeof documents)["\n  query scrubedAccountsQuery {\n    scrubedAccounts {\n      id\n      platform\n      handle\n      connectedAt\n    }\n  }\n"];
+/**
+ * The gql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
+ */
+export function gql(source: "\n  query scrubedUsageQuery {\n    scrubedUsage {\n      postsScanned\n      postsDeleted\n      riskAvg\n    }\n  }\n"): (typeof documents)["\n  query scrubedUsageQuery {\n    scrubedUsage {\n      postsScanned\n      postsDeleted\n      riskAvg\n    }\n  }\n"];
+/**
+ * The gql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
+ */
+export function gql(source: "\n  query scrubedScanQuery($scanId: ID!) {\n    scrubedScan(scanId: $scanId) {\n      id\n      status\n      createdAt\n      completedAt\n      account {\n        id\n        platform\n        handle\n      }\n      posts {\n        id\n        platformPostId\n        text\n        engagementCount\n        postedAt\n        riskScore\n        flagged\n        deletedAt\n      }\n    }\n  }\n"): (typeof documents)["\n  query scrubedScanQuery($scanId: ID!) {\n    scrubedScan(scanId: $scanId) {\n      id\n      status\n      createdAt\n      completedAt\n      account {\n        id\n        platform\n        handle\n      }\n      posts {\n        id\n        platformPostId\n        text\n        engagementCount\n        postedAt\n        riskScore\n        flagged\n        deletedAt\n      }\n    }\n  }\n"];
+/**
+ * The gql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
+ */
+export function gql(source: "\n  query scrubedDeletionsQuery {\n    scrubedDeletions {\n      id\n      status\n      attemptedAt\n      succeededAt\n      errorMsg\n      post {\n        id\n        platformPostId\n        text\n        riskScore\n      }\n    }\n  }\n"): (typeof documents)["\n  query scrubedDeletionsQuery {\n    scrubedDeletions {\n      id\n      status\n      attemptedAt\n      succeededAt\n      errorMsg\n      post {\n        id\n        platformPostId\n        text\n        riskScore\n      }\n    }\n  }\n"];
+/**
+ * The gql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
+ */
+export function gql(source: "\n  mutation connectScrubedAccountMutation($platform: String!, $oauthCode: String!) {\n    connectScrubedAccount(platform: $platform, oauthCode: $oauthCode) {\n      account {\n        id\n        platform\n        handle\n        connectedAt\n      }\n    }\n  }\n"): (typeof documents)["\n  mutation connectScrubedAccountMutation($platform: String!, $oauthCode: String!) {\n    connectScrubedAccount(platform: $platform, oauthCode: $oauthCode) {\n      account {\n        id\n        platform\n        handle\n        connectedAt\n      }\n    }\n  }\n"];
+/**
+ * The gql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
+ */
+export function gql(source: "\n  mutation startScrubedScanMutation($accountId: ID!) {\n    startScrubedScan(accountId: $accountId) {\n      scan {\n        id\n        status\n        createdAt\n      }\n    }\n  }\n"): (typeof documents)["\n  mutation startScrubedScanMutation($accountId: ID!) {\n    startScrubedScan(accountId: $accountId) {\n      scan {\n        id\n        status\n        createdAt\n      }\n    }\n  }\n"];
+/**
+ * The gql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
+ */
+export function gql(source: "\n  mutation queueScrubedDeletionsMutation($postIds: [ID]!) {\n    queueScrubedDeletions(postIds: $postIds) {\n      ok\n      deletions {\n        id\n        status\n        post {\n          id\n        }\n      }\n    }\n  }\n"): (typeof documents)["\n  mutation queueScrubedDeletionsMutation($postIds: [ID]!) {\n    queueScrubedDeletions(postIds: $postIds) {\n      ok\n      deletions {\n        id\n        status\n        post {\n          id\n        }\n      }\n    }\n  }\n"];
 /**
  * The gql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
  */

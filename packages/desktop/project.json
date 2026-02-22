@@ -1,0 +1,25 @@
+{
+  "name": "desktop",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "packages/desktop/src",
+  "projectType": "application",
+  "targets": {
+    "dev": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "export PATH=\"$HOME/.cargo/bin:$PATH\" && pnpm tauri dev",
+        "cwd": "packages/desktop"
+      },
+      "configurations": {}
+    },
+    "build": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "export PATH=\"$HOME/.cargo/bin:$PATH\" && pnpm tauri build",
+        "cwd": "packages/desktop"
+      },
+      "configurations": {}
+    }
+  },
+  "tags": []
+}

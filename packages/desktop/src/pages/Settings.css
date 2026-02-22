@@ -1,0 +1,120 @@
+.settings {
+  max-width: 40rem;
+}
+
+.settings h2 {
+  margin: 0 0 0.25rem;
+  font-size: 1.5rem;
+}
+
+.subtitle {
+  color: var(--muted-color, #6b7280);
+  margin: 0 0 1.5rem;
+  font-size: 0.9rem;
+}
+
+.section {
+  margin-bottom: 2rem;
+}
+
+.section h3 {
+  margin: 0 0 0.5rem;
+  font-size: 1rem;
+}
+
+.section-desc {
+  color: var(--muted-color, #6b7280);
+  font-size: 0.9rem;
+  margin: 0 0 1rem;
+}
+
+.account-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1rem;
+}
+
+.account-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem;
+  border-radius: 6px;
+  border: 1px solid var(--border-color, #e5e5e5);
+  background: var(--card-bg, #fff);
+  margin-bottom: 0.5rem;
+}
+
+.account-platform {
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+.account-handle {
+  color: var(--muted-color, #6b7280);
+  font-size: 0.9rem;
+}
+
+.account-date {
+  margin-left: auto;
+  font-size: 0.8rem;
+  color: var(--muted-color, #6b7280);
+}
+
+.connect-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.connect-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 1rem;
+  border-radius: 6px;
+  border: 1px solid var(--border-color, #e5e5e5);
+  background: var(--card-bg, #fff);
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.connect-btn:hover:not(:disabled) {
+  border-color: var(--primary-color, #0a3d2a);
+  background: rgba(10, 61, 42, 0.06);
+}
+
+.connect-btn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.connect-btn.connected {
+  border-color: #22c55e;
+  background: rgba(34, 197, 94, 0.08);
+  cursor: default;
+}
+
+.platform-icon {
+  font-size: 1.1rem;
+}
+
+.coming-soon {
+  font-size: 0.85rem;
+  color: var(--muted-color, #6b7280);
+}
+
+.error-banner {
+  padding: 0.75rem 1rem;
+  border-radius: 6px;
+  background: rgba(220, 38, 38, 0.1);
+  border: 1px solid rgba(220, 38, 38, 0.3);
+  color: #dc2626;
+  font-size: 0.9rem;
+  margin-bottom: 1rem;
+}
+
+.loading {
+  color: var(--muted-color, #6b7280);
+}

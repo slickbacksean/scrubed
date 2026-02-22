@@ -22,8 +22,10 @@ export const SignupForm = () => {
     genericError,
     loading,
     handleSignup,
-  } = useSignupForm({
+  } =   useSignupForm({
     defaultValues: {
+      email: '',
+      password: '',
       acceptTerms: false,
     },
   });

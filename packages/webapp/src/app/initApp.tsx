@@ -22,7 +22,7 @@ const render = () => {
             <RouterProvider>
               <HelmetProvider>
                 <ApiProvider>
-                  <Suspense>
+                  <Suspense fallback={<div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', minHeight: '100vh', fontFamily: 'system-ui' }}>Loading…</div>}>
                     <App />
                   </Suspense>
                   <GTM />

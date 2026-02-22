@@ -51,6 +51,10 @@ type Query {
   allCrudDemoItems(tenantId: ID, before: String, after: String, first: Int, last: Int): CrudDemoItemConnection
   allContentfulDemoItemFavorites(before: String, after: String, first: Int, last: Int): ContentfulDemoItemFavoriteConnection
   allDocumentDemoItems(before: String, after: String, first: Int, last: Int): DocumentDemoItemConnection
+  scrubedAccounts: [AccountType]
+  scrubedScan(scanId: ID!): ScanType
+  scrubedDeletions: [DeletionType]
+  scrubedUsage: UsageType
   node(
     "The ID of the object"
     id: ID!
@@ -757,6 +761,63 @@ type FileFieldType {
   url: String
   name: String
 }
+"Scrubed connected social account"
+type AccountType implements Node {
+  "The ID of the object"
+  id: ID!
+  platform: String
+  handle: String
+  connectedAt: DateTime
+}
+"Scrubed scan run"
+type ScanType implements Node {
+  "The ID of the object"
+  id: ID!
+  account: AccountType
+  status: String
+  createdAt: DateTime
+  completedAt: DateTime
+  posts: [PostType]
+}
+"Scrubed post from a scan"
+type PostType implements Node {
+  "The ID of the object"
+  id: ID!
+  account: AccountType
+  platformPostId: String
+  text: String
+  engagementCount: Int
+  postedAt: DateTime
+  riskScore: Int
+  flagged: Boolean
+  deletedAt: DateTime
+}
+"Scrubed deletion record"
+type DeletionType implements Node {
+  "The ID of the object"
+  id: ID!
+  post: PostType
+  status: String
+  attemptedAt: DateTime
+  succeededAt: DateTime
+  errorMsg: String
+}
+"Scrubed usage statistics"
+type UsageType {
+  postsScanned: Int
+  postsDeleted: Int
+  riskAvg: Float
+}
+type ConnectScrubedAccountPayload {
+  account: AccountType
+}
+type StartScrubedScanPayload {
+  scan: ScanType
+}
+type QueueScrubedDeletionsPayload {
+  ok: Boolean
+  deletions: [DeletionType]
+}
 type ApiMutation {
   updateTenant(input: UpdateTenantMutationInput!): UpdateTenantMutationPayload
   "Mutation to delete a tenant from the system."
@@ -795,6 +856,9 @@ type ApiMutation {
   deleteDocumentDemoItem(input: DeleteDocumentDemoItemMutationInput!): DeleteDocumentDemoItemMutationPayload
   createFavoriteContentfulDemoItem(input: CreateFavoriteContentfulDemoItemMutationInput!): CreateFavoriteContentfulDemoItemMutationPayload
   deleteFavoriteContentfulDemoItem(input: DeleteFavoriteContentfulDemoItemMutationInput!): DeleteFavoriteContentfulDemoItemMutationPayload
+  connectScrubedAccount(platform: String!, oauthCode: String!): ConnectScrubedAccountPayload
+  startScrubedScan(accountId: ID!): StartScrubedScanPayload
+  queueScrubedDeletions(postIds: [ID]!): QueueScrubedDeletionsPayload
 }
 type UpdateTenantMutationPayload {
   tenant: TenantType

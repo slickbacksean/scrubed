@@ -1,4 +1,4 @@
-import { ApolloClient, HttpLink, InMemoryCache, Observable, ServerError, from, split } from '@apollo/client';
+import { ApolloClient, ApolloLink, HttpLink, InMemoryCache, Observable, ServerError, from, split } from '@apollo/client';
 import { GraphQLErrors, NetworkError } from '@apollo/client/errors';
 import { FetchResult } from '@apollo/client/link/core';
 import { onError } from '@apollo/client/link/error';
@@ -80,9 +80,26 @@ const refreshTokenLink = onError(({ graphQLErrors, networkError, operation, forw
   return handleApiErrors(callRefresh, graphQLErrors, networkError);
 });
 
-const httpContentfulLink = new HttpLink({
-  uri: `https://graphql.contentful.com/content/v1/spaces/${ENV.CONTENTFUL_SPACE}/environments/${ENV.CONTENTFUL_ENV}?access_token=${ENV.CONTENTFUL_TOKEN}`,
-});
+const isContentfulConfigured =
+  ENV.CONTENTFUL_SPACE &&
+  ENV.CONTENTFUL_ENV &&
+  ENV.CONTENTFUL_TOKEN &&
+  ENV.CONTENTFUL_SPACE !== '<CHANGE_ME>' &&
+  ENV.CONTENTFUL_TOKEN !== '<CHANGE_ME>';
+
+const httpContentfulLink = isContentfulConfigured
+  ? new HttpLink({
+      uri: `https://graphql.contentful.com/content/v1/spaces/${ENV.CONTENTFUL_SPACE}/environments/${ENV.CONTENTFUL_ENV}?access_token=${ENV.CONTENTFUL_TOKEN}`,
+    })
+  : new ApolloLink(() =>
+      Observable.of({
+        data: {
+          demoItemCollection: { items: [] },
+          appConfigCollection: { items: [] },
+          allContentfulDemoItemFavorites: { edges: [] },
+        },
+      })
+    );
 
 const splitHttpLink = split(
   (operation) => {

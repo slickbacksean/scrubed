@@ -3,6 +3,7 @@ import graphene
 from apps.demo import schema as demo_schema
 from apps.finances import schema as finances_schema
 from apps.notifications import schema as notifications_schema
+from apps.scrubed import schema as scrubed_schema
 from apps.users import schema as users_schema
 from apps.integrations import schema as integrations_schema
 from apps.multitenancy import schema as multitenancy_schema
@@ -16,6 +17,7 @@ schema = graphene.Schema(
             users_schema.Query,
             finances_schema.Query,
             multitenancy_schema.Query,
+            scrubed_schema.Query,
         ]
     ),
     mutation=graphql_mutation(
@@ -30,6 +32,7 @@ schema = graphene.Schema(
             integrations_schema.Mutation,
             multitenancy_schema.Mutation,
             multitenancy_schema.TenantOwnerMutation,
+            scrubed_schema.Mutation,
         ]
     ),
     subscription=graphql_subscription(([notifications_schema.Subscription])),

@@ -15,7 +15,6 @@ import {
   TransactionHistory,
   TransactionsHistoryContent,
 } from '@sb/webapp-finances/routes';
-import { SaasIdeas } from '@sb/webapp-generative-ai/routes';
 import { TenantAuthRoute } from '@sb/webapp-tenants/components/routes/tenantAuthRoute';
 import {
   AddTenantForm,
@@ -33,7 +32,15 @@ import { PasswordReset } from '../routes/auth/passwordReset';
 import ValidateOtp from '../routes/auth/validateOtp';
 import { AnonymousRoute, AuthRoute } from '../shared/components/routes';
 import { ConfirmEmail, Home, Login, Logout, NotFound, Profile, Signup } from './asyncComponents';
+import { Download } from '../routes/download';
+import { Features } from '../routes/features';
+import { HowItWorks } from '../routes/howItWorks';
+import { Pricing } from '../routes/pricing';
+import { Results } from '../routes/results';
+import { Scan } from '../routes/scan';
+import { SettingsPage } from '../routes/settings';
 import { LANG_PREFIX, RoutesConfig, TENANT_PREFIX } from './config/routes';
+import { LangLayoutRoute } from './providers/langLayoutRoute';
 import { ValidRoutesProviders } from './providers';
 
 export const App = () => {
@@ -42,8 +49,12 @@ export const App = () => {
   return (
     <Routes>
       <Route element={<ValidRoutesProviders />}>
-        <Route path={LANG_PREFIX}>
+        <Route path={LANG_PREFIX} element={<LangLayoutRoute />}>
           <Route path={RoutesConfig.logout} element={<Logout />} />
+          <Route path={RoutesConfig.pricing} element={<Pricing />} />
+          <Route path={RoutesConfig.features} element={<Features />} />
+          <Route path={RoutesConfig.howItWorks} element={<HowItWorks />} />
+          <Route path={RoutesConfig.download} element={<Download />} />
 
           <Route element={<AnonymousRoute />}>
             <Route path={RoutesConfig.signup} element={<Signup />} />
@@ -75,11 +86,13 @@ export const App = () => {
               <Route path={RoutesConfig.finances.paymentConfirm} element={<PaymentConfirm />} />
               <Route path={RoutesConfig.subscriptions.transactionHistory.history} element={<TransactionHistory />} />
             </Route>
+            <Route path={RoutesConfig.scan} element={<Scan />} />
+            <Route path={RoutesConfig.results} element={<Results />} />
+            <Route path={RoutesConfig.settings} element={<SettingsPage />} />
             <Route path={RoutesConfig.demoItems} element={<DemoItems />} />
             <Route path={RoutesConfig.demoItem} element={<DemoItem routesConfig={RoutesConfig} />} />
             <Route path={RoutesConfig.crudDemoItem.index} element={<CrudDemoItem routesConfig={RoutesConfig} />} />
             <Route path={RoutesConfig.documents} element={<Documents />} />
-            <Route path={RoutesConfig.saasIdeas} element={<SaasIdeas />} />
           </Route>
 
           <Route element={<AuthRoute />}>

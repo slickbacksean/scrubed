@@ -3,8 +3,7 @@ version: "3.4"
 services:
   db:
     image: postgres:16.1-alpine
-    ports:
-      - "5432:5432"
+    # No port mapping - backend connects via Docker network (db:5432). Avoids host port conflicts.
     restart: unless-stopped
     environment:
       - PGUSER=backend

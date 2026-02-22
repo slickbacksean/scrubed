@@ -3,8 +3,8 @@ import { ReactNode, useMemo, useState } from 'react';
 import { matchPath, useLocation } from 'react-router-dom';
 
 import { NO_NAVIGATION_ROUTES } from '../../../app/config/routes';
-import { Header } from './header';
 import { LayoutContext } from './layout.context';
+import { Navbar } from './navbar';
 import { Sidebar } from './sidebar';
 
 export type LayoutProps = {
@@ -28,7 +28,7 @@ export const Layout = ({ children }: LayoutProps) => {
   return (
     <LayoutContext.Provider value={value}>
       <div className={shouldDisplaySidebar ? 'lg:pl-72' : undefined}>
-        <Header />
+        <Navbar showSidebarToggle />
         <main className="py-10">{children}</main>
       </div>
       {shouldDisplaySidebar && <Sidebar />}

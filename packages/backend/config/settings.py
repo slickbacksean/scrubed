@@ -64,6 +64,7 @@ LOCAL_APPS = [
     "apps.finances",
     "apps.users",
     "apps.notifications",
+    "apps.scrubed",
     "apps.websockets",
     "apps.integrations",
     "apps.multitenancy",
@@ -237,6 +238,7 @@ AUTH_USER_MODEL = "users.User"
 AUTHENTICATION_BACKENDS = (
     'social_core.backends.google.GoogleOAuth2',
     'social_core.backends.facebook.FacebookOAuth2',
+    'social_core.backends.linkedin.LinkedInOAuth2',
     'django.contrib.auth.backends.ModelBackend',
 )
 
@@ -282,7 +284,10 @@ SOCIAL_AUTH_PIPELINE = (
     'apps.multitenancy.pipeline.create_default_tenant',
     'social_core.pipeline.user.user_details',
 )
-SOCIAL_AUTH_ALLOWED_REDIRECT_HOSTS = env.list('SOCIAL_AUTH_ALLOWED_REDIRECT_HOSTS', default=[])
+SOCIAL_AUTH_ALLOWED_REDIRECT_HOSTS = env.list(
+    'SOCIAL_AUTH_ALLOWED_REDIRECT_HOSTS',
+    default=['scrubed', 'auth', 'localhost'],
+)
 SOCIAL_AUTH_GOOGLE_OAUTH2_KEY = env('SOCIAL_AUTH_GOOGLE_OAUTH2_KEY', default='')
 SOCIAL_AUTH_GOOGLE_OAUTH2_SECRET = env('SOCIAL_AUTH_GOOGLE_OAUTH2_SECRET', default='')
 SOCIAL_AUTH_FACEBOOK_KEY = env('SOCIAL_AUTH_FACEBOOK_KEY', default='')
@@ -291,6 +296,9 @@ SOCIAL_AUTH_FACEBOOK_SCOPE = ['email', 'public_profile']
 SOCIAL_AUTH_FACEBOOK_PROFILE_EXTRA_PARAMS = {
     'fields': 'id, name, email',
 }
+SOCIAL_AUTH_LINKEDIN_OAUTH2_KEY = env('SOCIAL_AUTH_LINKEDIN_OAUTH2_KEY', default='')
+SOCIAL_AUTH_LINKEDIN_OAUTH2_SECRET = env('SOCIAL_AUTH_LINKEDIN_OAUTH2_SECRET', default='')
+SOCIAL_AUTH_LINKEDIN_OAUTH2_SCOPE = ['r_liteprofile', 'r_emailaddress']
 SOCIAL_AUTH_LOGIN_ERROR_URL = "/"
 SOCIAL_AUTH_FIELDS_STORED_IN_SESSION = ["locale"]
 

@@ -1,7 +1,13 @@
-from config import settings
+import secrets
+
+from django.core.cache import cache
 from social_django.strategy import DjangoStrategy
 
+from config import settings
+
 from . import utils
+
+DESKTOP_AUTH_CODE_TIMEOUT = 300  # 5 minutes
 
 
 class DjangoJWTStrategy(DjangoStrategy):

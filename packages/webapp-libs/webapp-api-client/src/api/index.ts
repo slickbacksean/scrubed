@@ -4,6 +4,8 @@ export * from './types';
 export * from './helpers';
 export * as auth from './auth';
 export * as subscription from './subscription';
+export * as scrubed from './scrubed';
+export * from './scrubed';
 //<-- IMPORT MODULE API -->
 
 export { apiClient, apiEmitter };
