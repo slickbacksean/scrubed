@@ -50,21 +50,21 @@ export const HowItWorks = () => {
     <>
       <Helmet>
         <title>{intl.formatMessage({
-          defaultMessage: 'How to Clean Social Media Before Job Interview | Scrubed',
+          defaultMessage: 'How to Remove Old Social Media Posts Before HR Screens Your Profile | Scrubed',
           id: 'HowItWorks / page title',
         })}</title>
-        <meta name="description" content="Connect your accounts, scan for risky content, filter and review, then bulk delete. Clean your social media in 4 steps before HR screens your profile." />
-        <meta name="keywords" content="how to clean social media for job search, delete old posts before interview, prepare social media for HR review" />
+        <meta name="description" content="Connect your accounts, scan for risky content, filter and review, then bulk delete. Remove old social media posts that could cost you the job opportunity—in 4 steps before HR or employers screen your profile." />
+        <meta name="keywords" content="how to clean social media for job search, delete old posts before interview, prepare social media for HR review, remove posts before employer background check" />
       </Helmet>
 
       <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
         <section className="text-center">
           <H1 className="text-4xl font-bold tracking-tight">
-            <FormattedMessage defaultMessage="Clean your profile before HR reviews it" id="HowItWorks / title" />
+            <FormattedMessage defaultMessage="Remove old posts before HR screens your profile" id="HowItWorks / title" />
           </H1>
           <Paragraph className="mx-auto mt-4 max-w-2xl text-muted-foreground">
             <FormattedMessage
-              defaultMessage="Four simple steps to remove old posts that could cost you the job. Connect, scan, filter, delete—before your next interview."
+              defaultMessage="Worried old social media posts could cost you the job opportunity? Four simple steps—connect, scan, filter, delete—before HR or employers review your profile during the hiring process."
               id="HowItWorks / subtitle"
             />
           </Paragraph>

@@ -11,6 +11,16 @@ Cross-platform desktop application for Windows, macOS, and Linux. Built with Tau
   - **Windows:** Microsoft Visual C++ Build Tools
   - **Linux:** `libwebkit2gtk-4.1-dev`, `libgtk-3-dev`, etc. ([full list](https://tauri.app/start/prerequisites/))
 
+## Configuration
+
+Create a `.env` file (or copy from `.env.example`) with:
+
+```
+VITE_API_URL=http://localhost:5001/api
+```
+
+This points the desktop app to your Scrubed backend. For production, use your deployed API URL.
+
 ## Development
 
 From the monorepo root:
@@ -39,6 +49,15 @@ Outputs are in `packages/desktop/src-tauri/target/release/bundle/`:
 - **macOS:** `.dmg`, `.app`
 - **Windows:** `.msi`, `.exe`
 - **Linux:** `.deb`, `.AppImage`
+
+## Auto-Updates
+
+The app uses `tauri-plugin-updater` with GitHub Releases. Before shipping:
+
+1. Generate signing keys: `pnpm tauri signer generate -- -w ~/.tauri/scrubed.key`
+2. Set `TAURI_SIGNING_PRIVATE_KEY` when building (path or content of private key)
+3. Replace `REPLACE_WITH_PUBLIC_KEY` in `src-tauri/tauri.conf.json` with your public key content
+4. Push to `release` branch or create a release to trigger the desktop build workflow
 
 ## Custom Protocol
 

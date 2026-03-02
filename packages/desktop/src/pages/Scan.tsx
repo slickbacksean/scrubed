@@ -1,128 +1,133 @@
 import { useEffect, useState } from "react";
 import { fetchAccounts, startScan } from "../api/scrubed";
 import type { Account } from "../api/scrubed";
-import "./Scan.css";
 
 interface ScanProps {
-  onScanStarted?: (scanId: string) => void;
-  onNavigateToResults?: () => void;
+  onScanStarted: (scanId: string) => void;
 }
 
-export function Scan({ onScanStarted, onNavigateToResults }: ScanProps) {
+export function Scan({ onScanStarted }: ScanProps) {
   const [accounts, setAccounts] = useState<Account[]>([]);
   const [selectedAccountId, setSelectedAccountId] = useState<string>("");
   const [loading, setLoading] = useState(true);
   const [scanning, setScanning] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [progress, setProgress] = useState<string | null>(null);
 
   useEffect(() => {
-    let cancelled = false;
     setLoading(true);
     setError(null);
     fetchAccounts()
       .then((data) => {
-        if (!cancelled) {
-          setAccounts(data);
-          if (data.length > 0 && !selectedAccountId) {
-            setSelectedAccountId(data[0].id);
-          }
+        setAccounts(data);
+        if (data.length > 0 && !selectedAccountId) {
+          setSelectedAccountId(data[0].id);
         }
       })
       .catch((err) => {
-        if (!cancelled) setError(err instanceof Error ? err.message : "Failed to load accounts");
+        const msg = err instanceof Error ? err.message : "Failed to load accounts";
+        setError(
+          msg.includes("Network") || msg.includes("connection") || msg.includes("offline")
+            ? "You appear to be offline. Check your connection and try again."
+            : msg
+        );
       })
-      .finally(() => {
-        if (!cancelled) setLoading(false);
-      });
-    return () => {
-      cancelled = true;
-    };
+      .finally(() => setLoading(false));
   }, []);
 
   const handleStartScan = async () => {
-    if (!selectedAccountId) {
-      setError("Please select an account.");
-      return;
-    }
+    if (!selectedAccountId) return;
     setScanning(true);
     setError(null);
-    setProgress("Starting scan…");
     try {
       const result = await startScan(selectedAccountId);
-      if (result) {
-        setProgress("Scan started. Fetching posts…");
-        onScanStarted?.(result.scanId);
-        setProgress("Scan in progress. Check Results for updates.");
-        onNavigateToResults?.();
+      if (result?.scanId) {
+        onScanStarted(result.scanId);
       } else {
-        setError("Failed to start scan.");
+        setError("Failed to start scan");
       }
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Failed to start scan");
+      const msg = err instanceof Error ? err.message : "Failed to start scan";
+      setError(
+        msg.includes("Network") || msg.includes("connection")
+          ? "You appear to be offline. Check your connection and try again."
+          : msg
+      );
     } finally {
       setScanning(false);
-      setProgress(null);
     }
   };
 
   if (loading) {
     return (
-      <div className="scan">
+      <div className="page">
         <h2>Scan your content</h2>
-        <p className="loading">Loading accounts…</p>
+        <p className="text-muted">Loading accounts…</p>
+      </div>
+    );
+  }
+
+  if (accounts.length === 0) {
+    return (
+      <div className="page">
+        <h2>Scan your content</h2>
+        <p className="subtitle">
+          Connect your social accounts and scan for risky content. We'll analyze your posts and flag
+          items that could hurt your career.
+        </p>
+        <div className="card empty-state">
+          <p>Connect an account in Settings to get started.</p>
+          <p className="text-muted">Platform connections (Twitter, Reddit, LinkedIn) will be available after you connect your accounts.</p>
+        </div>
       </div>
     );
   }
 
   return (
-    <div className="scan">
+    <div className="page">
       <h2>Scan your content</h2>
       <p className="subtitle">
-        Connect your social accounts and scan for risky content. We'll analyze your posts and flag items that could
-        hurt your career.
+        Connect your social accounts and scan for risky content. We'll analyze your posts and flag
+        items that could hurt your career.
       </p>
 
       {error && (
-        <div className="error-banner">
+        <div className="alert alert-error" role="alert">
           {error}
         </div>
       )}
 
-      {accounts.length === 0 ? (
-        <div className="empty-state">
-          <p>No connected accounts. Connect an account in Settings first.</p>
-        </div>
-      ) : (
-        <div className="scan-form">
-          <div className="form-group">
-            <label htmlFor="account-select">Account</label>
-            <select
-              id="account-select"
-              value={selectedAccountId}
-              onChange={(e) => setSelectedAccountId(e.target.value)}
-              disabled={scanning}
-            >
-              {accounts.map((acc) => (
-                <option key={acc.id} value={acc.id}>
-                  {acc.platform} – @{acc.handle}
-                </option>
-              ))}
-            </select>
-          </div>
+      <div className="card">
+        <h3>Select account</h3>
+        <select
+          className="select"
+          value={selectedAccountId}
+          onChange={(e) => setSelectedAccountId(e.target.value)}
+        >
+          {accounts.map((acc) => (
+            <option key={acc.id} value={acc.id}>
+              @{acc.handle} ({acc.platform})
+            </option>
+          ))}
+        </select>
 
+        <div className="scan-actions">
           <button
             type="button"
-            className="start-scan-btn"
+            className="btn btn-primary"
             onClick={handleStartScan}
             disabled={scanning}
           >
             {scanning ? "Scanning…" : "Start scan"}
           </button>
-
-          {progress && <p className="progress-text">{progress}</p>}
         </div>
-      )}
+
+        {scanning && (
+          <div className="progress-indicator">
+            <div className="spinner" />
+            <span>Scanning your content. This may take a few minutes.</span>
+          </div>
+        )}
+      </div>
     </div>
   );
 }

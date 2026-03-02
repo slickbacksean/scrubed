@@ -46,21 +46,21 @@ export const Features = () => {
     <>
       <Helmet>
         <title>{intl.formatMessage({
-          defaultMessage: 'Features: Clean Social Media Before HR Review | Scrubed',
+          defaultMessage: 'Features: Remove Old Social Media Posts Before HR Screens Your Profile | Scrubed',
           id: 'Features / page title',
         })}</title>
-        <meta name="description" content="Mass delete, targeted deletion, career risk scoring, and scheduled cleanup. Remove old social media posts that could cost you the job before employers and HR screen your profile." />
-        <meta name="keywords" content="social media cleanup job search, mass delete posts, career risk scoring, delete tweets before interview, HR social media screening" />
+        <meta name="description" content="Worried old posts could cost you the job? Mass delete, targeted deletion, career risk scoring, and scheduled cleanup. Remove risky content from Twitter, Facebook, LinkedIn before HR and employers screen your profile during hiring." />
+        <meta name="keywords" content="social media cleanup job search, mass delete posts before HR review, career risk scoring job interview, delete tweets before interview, HR social media screening hiring, remove old posts job opportunity" />
       </Helmet>
 
       <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
         <section className="text-center">
           <H1 className="text-4xl font-bold tracking-tight">
-            <FormattedMessage defaultMessage="Clean your social media before HR finds it" id="Features / title" />
+            <FormattedMessage defaultMessage="Remove old posts before HR screens your profile" id="Features / title" />
           </H1>
           <Paragraph className="mx-auto mt-4 max-w-2xl text-muted-foreground">
             <FormattedMessage
-              defaultMessage="Employers screen your Twitter, Facebook, LinkedIn and more. These tools help you remove old posts, controversial comments, and embarrassing content before it costs you the job offer."
+              defaultMessage="Worried old social media posts could cost you the job opportunity? Employers and HR screen your Twitter, Facebook, LinkedIn before hiring. These tools help you remove risky content before they find it."
               id="Features / subtitle"
             />
           </Paragraph>

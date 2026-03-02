@@ -3,10 +3,29 @@ Scraper service - fetches user posts via official platform APIs.
 Uses official APIs only (not web scraping) for legal compliance and scalability.
 """
 
+from datetime import datetime
+
 from django.utils import timezone
 
 from .. import models
 from .analyzer import ContentAnalyzer
+from .platforms import PLATFORM_CLIENTS
+
+
+def _parse_posted_at(value) -> datetime | None:
+    """Parse posted_at from API response (ISO string or timestamp)."""
+    if value is None:
+        return None
+    if hasattr(value, "year"):  # already datetime
+        return value
+    if isinstance(value, (int, float)):
+        return datetime.fromtimestamp(value, tz=timezone.utc)
+    if isinstance(value, str):
+        try:
+            return datetime.fromisoformat(value.replace("Z", "+00:00"))
+        except ValueError:
+            return None
+    return None
 
 
 class ScraperService:
@@ -16,15 +35,27 @@ class ScraperService:
     def fetch_posts(account: models.Account, scan: models.Scan) -> list[dict]:
         """
         Fetch posts from the platform API for the given account.
-        Stub implementation - each platform will have its own API client.
+        Dispatches to platform-specific client (Twitter, Reddit, LinkedIn).
         """
-        # Stub: return empty list until platform APIs are integrated
-        # Twitter: use tweepy or requests to Twitter API v2
-        # Reddit: use PRAW
-        # LinkedIn: use linkedin-api or official SDK
-        # Instagram: use Instagram Graph API
-        # TikTok: use TikTok API
-        return []
+        client_cls = PLATFORM_CLIENTS.get(account.platform.lower())
+        if not client_cls:
+            return []
+
+        client = client_cls()
+        raw_posts = client.fetch_posts(account.access_token or "", account.handle or "")
+
+        result = []
+        for p in raw_posts:
+            posted_at = _parse_posted_at(p.get("posted_at"))
+            result.append(
+                {
+                    "platform_post_id": str(p.get("platform_post_id", "")),
+                    "text": str(p.get("text", "")),
+                    "engagement_count": int(p.get("engagement_count", 0) or 0),
+                    "posted_at": posted_at,
+                }
+            )
+        return result
 
     @staticmethod
     def run_scan(scan: models.Scan) -> None:

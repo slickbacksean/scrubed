@@ -2,7 +2,10 @@ from django.urls import path, include
 from django.urls import re_path
 from social_django import views as django_social_views
 
+from apps.scrubed.views import ScrubedConnectView
+
 from . import views
+from .desktop_auth import DesktopAuthExchangeView, DesktopAuthStartView
 
 social_patterns = [
     # authentication / association
@@ -20,6 +23,9 @@ social_patterns = [
 user_patterns = [
     path("token-refresh/", views.CookieTokenRefreshView.as_view(), name="jwt_token_refresh"),
     path("logout/", views.LogoutView.as_view(), name="logout"),
+    path("desktop/exchange/", DesktopAuthExchangeView.as_view(), name="desktop_exchange"),
+    path("desktop/start/", DesktopAuthStartView.as_view(), name="desktop_auth_start"),
+    path("scrubed/connect/<str:platform>/", ScrubedConnectView.as_view(), name="scrubed_connect"),
     path('social/', include((social_patterns, 'social'), namespace='social')),
 ]
 

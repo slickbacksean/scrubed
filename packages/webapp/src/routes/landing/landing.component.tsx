@@ -63,22 +63,22 @@ const FEATURES = [
 const TESTIMONIALS = [
   {
     quoteKey: 'Landing / Testimonial 1',
-    quoteDefault: 'Had a final round interview and knew HR would look at my Twitter. Deleted 2,000+ tweets in an hour. Got the offer.',
+    quoteDefault: 'Had a final round interview and knew HR would screen my Twitter. Deleted 2,000+ tweets in an hour. Didn\'t want old posts to cost me the job offer. Got it.',
     author: 'Lisa',
   },
   {
     quoteKey: 'Landing / Testimonial 2',
-    quoteDefault: 'Every Sunday I purge my tweets. Would rather employers not see my old hot takes when they Google my name.',
+    quoteDefault: 'Every Sunday I purge my tweets. Would rather employers not find my old hot takes when they review my social media during hiring.',
     author: '@user',
   },
   {
     quoteKey: 'Landing / Testimonial 3',
-    quoteDefault: 'Mass deleted my Reddit history before applying to grad programs. Admissions committees do background checks too.',
+    quoteDefault: 'Mass deleted my Reddit history before applying to grad programs. Admissions committees screen social media too—didn\'t want it to cost me the opportunity.',
     author: 'Right Wing Cope',
   },
   {
     quoteKey: 'Landing / Testimonial 4',
-    quoteDefault: 'Efficient and free. Cleaned my Facebook before a corporate job search. No way I was letting old posts cost me the role.',
+    quoteDefault: 'Cleaned my Facebook before a corporate job search. No way I was letting old posts cost me the role when HR did their background check.',
     author: 'Thomas R.',
   },
 ];
@@ -122,13 +122,13 @@ export const Landing = () => {
     <>
       <Helmet>
         <title>{intl.formatMessage({
-          defaultMessage: 'Delete Old Social Media Posts Before HR Review | Don\'t Let Past Posts Cost You the Job',
+          defaultMessage: 'Old Social Media Posts Cost You Jobs? Clean Your Profile Before HR Reviews It | Scrubed',
           id: 'Landing / page title',
         })}</title>
-        <meta name="description" content="70% of employers screen candidates' social media. Old tweets, posts, and comments can cost you the job offer. Delete embarrassing or risky content from Twitter, Facebook, LinkedIn, Reddit before HR reviews your profile. Clean your digital footprint in minutes." />
-        <meta name="keywords" content="delete old social media posts before job interview, HR social media screening, employer background check social media, old posts cost job offer, clean social media for job search, delete tweets before HR review, social media job screening, employer checks social media hiring, remove embarrassing posts job search, digital footprint job interview" />
-        <meta property="og:title" content="Delete Old Social Media Posts Before HR Review | Scrubed" />
-        <meta property="og:description" content="Employers and HR screen your social media before hiring. Delete old posts that could cost you the job. Clean your profile before your next interview." />
+        <meta name="description" content="Worried old social media posts could cost you a job opportunity? 70% of employers screen candidates' profiles. HR reviews Twitter, Facebook, LinkedIn, Reddit before hiring. Delete embarrassing posts, controversial comments, and risky content before your next interview—in minutes." />
+        <meta name="keywords" content="old social media posts cost job, HR reviews social media before hiring, employer social media screening job candidates, delete posts before job interview, social media background check employment, embarrassing posts cost job offer, clean social media for job search HR, remove old tweets before interview, employer checks social media job application, rescinded job offer social media, HR social media screening hiring decision, prepare social media for job interview" />
+        <meta property="og:title" content="Don't Let Old Social Media Posts Cost You the Job | Clean Before HR Reviews" />
+        <meta property="og:description" content="HR screens your social media before hiring. Old posts can cost you the job offer. Delete risky content from Twitter, Facebook, LinkedIn, Reddit before your next interview." />
         <link rel="canonical" href="https://scrubed.com/" />
         <script
           type="application/ld+json"
@@ -141,7 +141,7 @@ export const Landing = () => {
                 applicationCategory: 'UtilitiesApplication',
                 operatingSystem: 'Web, Windows, macOS, Linux',
                 description:
-                  "Delete old social media posts before HR reviews your profile. Employers screen candidates' social media—clean your Twitter, Facebook, LinkedIn, Reddit before your next job interview.",
+                  "Worried old social media posts could cost you a job opportunity? HR and employers screen your profile before hiring. Clean your Twitter, Facebook, LinkedIn, Reddit before your next interview.",
                 offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
                 aggregateRating: { '@type': 'AggregateRating', ratingValue: '4.5', ratingCount: '1000000' },
               },
@@ -149,6 +149,14 @@ export const Landing = () => {
                 '@context': 'https://schema.org',
                 '@type': 'FAQPage',
                 mainEntity: [
+                  {
+                    '@type': 'Question',
+                    name: 'Can old social media posts cost me a job opportunity when HR reviews my profile?',
+                    acceptedAnswer: {
+                      '@type': 'Answer',
+                      text: "Yes. 70% of employers screen candidates' social media before hiring. HR and recruiters review Twitter, Facebook, LinkedIn, and Reddit. Old posts, controversial comments, political content, or embarrassing material can cost you the job offer—even after a successful interview.",
+                    },
+                  },
                   {
                     '@type': 'Question',
                     name: 'Do employers and HR check social media before hiring?',
@@ -159,10 +167,10 @@ export const Landing = () => {
                   },
                   {
                     '@type': 'Question',
-                    name: 'Can old social media posts cost me a job?',
+                    name: 'What happens when HR finds bad posts on your social media during a job application?',
                     acceptedAnswer: {
                       '@type': 'Answer',
-                      text: "Absolutely. Employers have rescinded job offers and rejected candidates based on social media content. Political posts, inappropriate comments, complaints about past jobs, or anything that conflicts with company values can hurt your chances. Cleaning your profile before applying reduces that risk.",
+                      text: "Employers have rescinded job offers and rejected candidates based on social media content. Political posts, inappropriate comments, complaints about past jobs, or anything that conflicts with company values can hurt your chances. Cleaning your profile before applying reduces that risk.",
                     },
                   },
                   {
@@ -171,6 +179,14 @@ export const Landing = () => {
                     acceptedAnswer: {
                       '@type': 'Answer',
                       text: "Ideally before you start applying. HR may screen your profile as soon as you submit an application. Clean your Twitter, Facebook, LinkedIn, and Reddit before your first interview—or set up scheduled cleanup so your profile stays interview-ready.",
+                    },
+                  },
+                  {
+                    '@type': 'Question',
+                    name: 'How do I remove old social media posts before a job interview?',
+                    acceptedAnswer: {
+                      '@type': 'Answer',
+                      text: "Connect your accounts to Scrubed, scan your posts, filter by keywords or dates, then bulk delete. Remove embarrassing or risky content from Twitter, Facebook, LinkedIn, Reddit, and more—before HR or employers screen your profile during the hiring process.",
                     },
                   },
                 ],
@@ -184,11 +200,11 @@ export const Landing = () => {
       <section className="relative overflow-hidden bg-gradient-to-b from-muted/50 to-background px-4 pb-24 pt-16 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-5xl text-center">
           <H1 className="text-4xl font-bold tracking-tight sm:text-5xl md:text-6xl lg:text-7xl">
-            <FormattedMessage defaultMessage="Don't Let Old Posts Cost You the Job" id="Landing / hero title" />
+            <FormattedMessage defaultMessage="Worried Old Social Media Posts Could Cost You the Job?" id="Landing / hero title" />
           </H1>
           <Paragraph className="mx-auto mt-6 max-w-2xl text-lg text-muted-foreground sm:text-xl">
             <FormattedMessage
-              defaultMessage="70% of employers screen candidates' social media before hiring. Old tweets, controversial posts, and embarrassing comments can cost you the job offer. Clean your profile before HR reviews it—in minutes."
+              defaultMessage="HR and employers screen your Twitter, Facebook, LinkedIn, and Reddit before making hiring decisions. Old posts, controversial comments, and embarrassing content can cost you the job opportunity. Clean your profile before they review it—in minutes."
               id="Landing / hero subtitle"
             />
           </Paragraph>
@@ -226,12 +242,12 @@ export const Landing = () => {
       {/* Platforms Section */}
       <section className="border-y bg-muted/30 px-4 py-16 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-6xl">
-          <H3 className="text-center text-lg font-semibold text-muted-foreground">
-            <FormattedMessage defaultMessage="Clean every platform HR might check" id="Landing / platforms intro" />
-          </H3>
+          <H2 className="text-center text-lg font-semibold text-muted-foreground">
+            <FormattedMessage defaultMessage="Clean every platform HR and employers check during hiring" id="Landing / platforms intro" />
+          </H2>
           <p className="mt-2 text-center text-sm text-muted-foreground">
             <FormattedMessage
-              defaultMessage="Employers screen Twitter, Facebook, LinkedIn, Reddit, Instagram and more. Bulk delete old posts, comments, and likes that could hurt your job chances—before your next interview."
+              defaultMessage="When you apply for a job, HR may screen your Twitter, Facebook, LinkedIn, Reddit, and Instagram. Delete old posts and comments that could cost you the job opportunity—before your next interview."
               id="Landing / platforms subtitle"
             />
           </p>
@@ -253,7 +269,7 @@ export const Landing = () => {
       <section className="px-4 py-24 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-6xl">
           <H2 className="text-center text-3xl font-bold tracking-tight sm:text-4xl">
-            <FormattedMessage defaultMessage="Protect your job prospects" id="Landing / features title" />
+            <FormattedMessage defaultMessage="Protect your job prospects before HR screens your profile" id="Landing / features title" />
           </H2>
           <div className="mt-16 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
             {FEATURES.map(({ titleKey, titleDefault, descKey, descDefault, icon: Icon }) => (
@@ -306,7 +322,7 @@ export const Landing = () => {
       <section className="px-4 py-24 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-6xl">
           <H2 className="text-center text-3xl font-bold tracking-tight">
-            <FormattedMessage defaultMessage="Job seekers who cleaned their profiles" id="Landing / testimonials title" />
+            <FormattedMessage defaultMessage="Job seekers who cleaned their profiles before HR could find risky posts" id="Landing / testimonials title" />
           </H2>
           <div className="mt-16 grid gap-8 md:grid-cols-2 lg:grid-cols-4">
             {TESTIMONIALS.map(({ quoteKey, quoteDefault, author }) => (
@@ -333,7 +349,7 @@ export const Landing = () => {
           </H2>
           <Paragraph className="mx-auto mt-4 max-w-xl text-center text-muted-foreground">
             <FormattedMessage
-              defaultMessage="Clean your social media before HR reviews it. Four simple steps to remove posts that could cost you the job."
+              defaultMessage="Remove old social media posts that could cost you the job opportunity. Four simple steps—connect, scan, filter, delete—before HR or employers screen your profile."
               id="Landing / how it works subtitle"
             />
           </Paragraph>
@@ -371,34 +387,56 @@ export const Landing = () => {
           <dl className="mt-12 space-y-8">
             <div>
               <dt className="text-lg font-semibold">
-                <FormattedMessage defaultMessage="Do employers and HR check social media before hiring?" id="Landing / FAQ 1 Q" />
+                <FormattedMessage defaultMessage="Can old social media posts cost me a job opportunity when HR reviews my profile?" id="Landing / FAQ 1 Q" />
               </dt>
               <dd className="mt-2 text-muted-foreground">
                 <FormattedMessage
-                  defaultMessage="Yes. Studies show 70% of employers screen candidates' social media. HR and recruiters often review Twitter, Facebook, LinkedIn, and Reddit before making hiring decisions. Old posts, controversial comments, or embarrassing content can cost you the job offer."
+                  defaultMessage="Yes. 70% of employers screen candidates' social media before hiring. HR and recruiters review Twitter, Facebook, LinkedIn, and Reddit. Old posts, controversial comments, political content, or embarrassing material can cost you the job offer—even after a successful interview."
                   id="Landing / FAQ 1 A"
                 />
               </dd>
             </div>
             <div>
               <dt className="text-lg font-semibold">
-                <FormattedMessage defaultMessage="Can old social media posts cost me a job?" id="Landing / FAQ 2 Q" />
+                <FormattedMessage defaultMessage="Do employers and HR check social media before hiring?" id="Landing / FAQ 2 Q" />
               </dt>
               <dd className="mt-2 text-muted-foreground">
                 <FormattedMessage
-                  defaultMessage="Absolutely. Employers have rescinded job offers and rejected candidates based on social media content. Political posts, inappropriate comments, complaints about past jobs, or anything that conflicts with company values can hurt your chances. Cleaning your profile before applying reduces that risk."
+                  defaultMessage="Yes. Studies show 70% of employers screen candidates' social media. HR and recruiters often review Twitter, Facebook, LinkedIn, and Reddit before making hiring decisions. Old posts, controversial comments, or embarrassing content can cost you the job offer."
                   id="Landing / FAQ 2 A"
                 />
               </dd>
             </div>
             <div>
               <dt className="text-lg font-semibold">
-                <FormattedMessage defaultMessage="When should I clean my social media before a job search?" id="Landing / FAQ 3 Q" />
+                <FormattedMessage defaultMessage="What happens when HR finds bad posts on your social media during a job application?" id="Landing / FAQ 3 Q" />
+              </dt>
+              <dd className="mt-2 text-muted-foreground">
+                <FormattedMessage
+                  defaultMessage="Employers have rescinded job offers and rejected candidates based on social media content. Political posts, inappropriate comments, complaints about past jobs, or anything that conflicts with company values can hurt your chances. Cleaning your profile before applying reduces that risk."
+                  id="Landing / FAQ 3 A"
+                />
+              </dd>
+            </div>
+            <div>
+              <dt className="text-lg font-semibold">
+                <FormattedMessage defaultMessage="When should I clean my social media before a job search?" id="Landing / FAQ 4 Q" />
               </dt>
               <dd className="mt-2 text-muted-foreground">
                 <FormattedMessage
                   defaultMessage="Ideally before you start applying. HR may screen your profile as soon as you submit an application. Clean your Twitter, Facebook, LinkedIn, and Reddit before your first interview—or set up scheduled cleanup so your profile stays interview-ready."
-                  id="Landing / FAQ 3 A"
+                  id="Landing / FAQ 4 A"
+                />
+              </dd>
+            </div>
+            <div>
+              <dt className="text-lg font-semibold">
+                <FormattedMessage defaultMessage="How do I remove old social media posts before a job interview?" id="Landing / FAQ 5 Q" />
+              </dt>
+              <dd className="mt-2 text-muted-foreground">
+                <FormattedMessage
+                  defaultMessage="Connect your accounts to Scrubed, scan your posts, filter by keywords or dates, then bulk delete. Remove embarrassing or risky content from Twitter, Facebook, LinkedIn, Reddit, and more—before HR or employers screen your profile during the hiring process."
+                  id="Landing / FAQ 5 A"
                 />
               </dd>
             </div>
@@ -410,11 +448,11 @@ export const Landing = () => {
       <section className="px-4 py-24 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-3xl rounded-3xl border bg-card p-12 text-center shadow-lg">
           <H2 className="text-2xl font-bold tracking-tight sm:text-3xl">
-            <FormattedMessage defaultMessage="Don't let old posts cost you the job" id="Landing / final CTA title" />
+            <FormattedMessage defaultMessage="Don't let old social media posts cost you the job opportunity" id="Landing / final CTA title" />
           </H2>
           <Paragraph className="mx-auto mt-4 max-w-xl text-muted-foreground">
             <FormattedMessage
-              defaultMessage="Clean your social media before your next interview. Join thousands of job seekers who removed risky content before HR could find it."
+              defaultMessage="Worried HR will find something that costs you the offer? Clean your profile before your next interview. Join thousands of job seekers who removed risky content before employers could screen it."
               id="Landing / final CTA subtitle"
             />
           </Paragraph>

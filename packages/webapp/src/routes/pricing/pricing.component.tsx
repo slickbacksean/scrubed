@@ -75,21 +75,21 @@ export const Pricing = () => {
     <>
       <Helmet>
         <title>{intl.formatMessage({
-          defaultMessage: 'Pricing: Clean Social Media Before Job Interview | Scrubed',
+          defaultMessage: 'Pricing: Clean Social Media Before HR Reviews Your Profile | Scrubed',
           id: 'Pricing / page title',
         })}</title>
-        <meta name="description" content="Affordable plans to clean your social media before HR reviews it. Start free—delete old posts that could cost you the job. Upgrade for LinkedIn, career risk scoring, and more." />
-        <meta name="keywords" content="social media cleanup pricing, delete old posts cost, job interview preparation cost" />
+        <meta name="description" content="Affordable plans to remove old social media posts before HR screens your profile. Start free—delete content that could cost you the job opportunity. Upgrade for LinkedIn, career risk scoring, and scheduled cleanup." />
+        <meta name="keywords" content="social media cleanup pricing job search, delete old posts cost, job interview preparation HR screening, clean profile before employer review" />
       </Helmet>
 
       <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
         <section className="text-center">
           <H1 className="text-4xl font-bold tracking-tight">
-            <FormattedMessage defaultMessage="Clean your profile before HR finds it" id="Pricing / title" />
+            <FormattedMessage defaultMessage="Don't let old posts cost you the job opportunity" id="Pricing / title" />
           </H1>
           <Paragraph className="mx-auto mt-4 max-w-2xl text-muted-foreground">
             <FormattedMessage
-              defaultMessage="Don't let old posts cost you the job. Start free—remove risky content from Twitter, Facebook, Reddit. Upgrade for LinkedIn, career risk scoring, and scheduled cleanup."
+              defaultMessage="Worried HR will find something that costs you the offer? Start free—remove risky content from Twitter, Facebook, Reddit. Upgrade for LinkedIn, career risk scoring, and scheduled cleanup before every job application."
               id="Pricing / subtitle"
             />
           </Paragraph>

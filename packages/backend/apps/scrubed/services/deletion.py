@@ -5,6 +5,7 @@ Deletion service - queues and executes post deletions with rate limiting.
 from django.utils import timezone
 
 from .. import models
+from .platforms import PLATFORM_CLIENTS
 
 
 class DeletionService:
@@ -34,15 +35,27 @@ class DeletionService:
     def process_deletion(deletion: models.Deletion) -> bool:
         """
         Execute a single deletion via platform API.
-        Stub - actual implementation calls Twitter/Reddit/etc delete API.
+        Dispatches to platform-specific client (Twitter, Reddit, LinkedIn).
         """
         deletion.status = models.DeletionStatus.PROCESSING
         deletion.attempted_at = timezone.now()
         deletion.save(update_fields=["status", "attempted_at"])
 
         try:
-            # Stub: platform-specific delete call would go here
-            # e.g. twitter_api.destroy_status(deletion.post.platform_post_id)
+            post = deletion.post
+            account = post.account
+            client_cls = PLATFORM_CLIENTS.get(account.platform.lower())
+            if not client_cls:
+                raise ValueError(f"Unsupported platform: {account.platform}")
+
+            client = client_cls()
+            success = client.delete_post(
+                account.access_token or "",
+                post.platform_post_id,
+            )
+            if not success:
+                raise ValueError("Platform API returned failure")
+
             deletion.post.deleted_at = timezone.now()
             deletion.post.save(update_fields=["deleted_at"])
             deletion.status = models.DeletionStatus.SUCCEEDED

@@ -1,14 +1,17 @@
 import { useEffect, useState } from "react";
 import { fetchAccounts } from "../api/scrubed";
 import type { Account } from "../api/scrubed";
+import { MessageCircle, Twitter, Linkedin } from "lucide-react";
 import { open } from "@tauri-apps/plugin-opener";
-import "./Settings.css";
+import { PENDING_CONNECT_KEY } from "../api/auth";
 
 const PLATFORMS = [
-  { id: "twitter", name: "Twitter / X", icon: "𝕏" },
-  { id: "reddit", name: "Reddit", icon: "📱" },
-  { id: "linkedin", name: "LinkedIn", icon: "💼" },
+  { id: "twitter", name: "Twitter / X", icon: Twitter },
+  { id: "reddit", name: "Reddit", icon: MessageCircle },
+  { id: "linkedin", name: "LinkedIn", icon: Linkedin },
 ];
+
+const WEBAPP_BASE = "https://app.scrubed.com"; // Replace with actual webapp URL for OAuth
 
 export function Settings() {
   const [accounts, setAccounts] = useState<Account[]>([]);
@@ -21,7 +24,14 @@ export function Settings() {
     setError(null);
     fetchAccounts()
       .then(setAccounts)
-      .catch((err) => setError(err instanceof Error ? err.message : "Failed to load accounts"))
+      .catch((err) => {
+        const msg = err instanceof Error ? err.message : "Failed to load accounts";
+        setError(
+          msg.includes("Network") || msg.includes("connection") || msg.includes("offline")
+            ? "You appear to be offline. Check your connection and try again."
+            : msg
+        );
+      })
       .finally(() => setLoading(false));
   };
 
@@ -32,9 +42,13 @@ export function Settings() {
   const handleConnect = async (platformId: string) => {
     setConnecting(platformId);
     try {
-      const webAuthUrl = `${import.meta.env.VITE_WEBAPP_URL || "https://app.scrubed.com"}/auth/connect/${platformId}`;
-      await open(webAuthUrl);
-      setError("After connecting in the browser, return here. OAuth code exchange will be handled by Agent 1.");
+      try {
+        sessionStorage.setItem(PENDING_CONNECT_KEY, platformId);
+      } catch {
+        /* ignore */
+      }
+      const authUrl = `${WEBAPP_BASE}/auth/connect?platform=${platformId}&redirect=scrubed://auth/callback`;
+      await open(authUrl);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Failed to open browser");
     } finally {
@@ -42,32 +56,38 @@ export function Settings() {
     }
   };
 
+  useEffect(() => {
+    const onAccountConnected = () => loadAccounts();
+    window.addEventListener("scrubed:account-connected", onAccountConnected);
+    return () => window.removeEventListener("scrubed:account-connected", onAccountConnected);
+  }, []);
+
   const isConnected = (platformId: string) =>
     accounts.some((a) => a.platform.toLowerCase() === platformId.toLowerCase());
 
-  if (loading) {
+  if (loading && accounts.length === 0) {
     return (
-      <div className="settings">
+      <div className="page">
         <h2>Settings</h2>
-        <p className="loading">Loading connected accounts…</p>
+        <p className="text-muted">Loading connected accounts…</p>
       </div>
     );
   }
 
   return (
-    <div className="settings">
+    <div className="page">
       <h2>Settings</h2>
       <p className="subtitle">Manage your connected accounts and filter rules.</p>
 
       {error && (
-        <div className="error-banner">
+        <div className="alert alert-error" role="alert">
           {error}
         </div>
       )}
 
-      <section className="section">
+      <div className="card">
         <h3>Connected accounts</h3>
-        <p className="section-desc">
+        <p className="text-muted">
           Connect Twitter, Reddit, LinkedIn, and more to scan and clean your content.
         </p>
 
@@ -75,39 +95,42 @@ export function Settings() {
           <ul className="account-list">
             {accounts.map((acc) => (
               <li key={acc.id} className="account-item">
-                <span className="account-platform">{acc.platform}</span>
                 <span className="account-handle">@{acc.handle}</span>
+                <span className="account-platform">{acc.platform}</span>
                 <span className="account-date">
-                  Connected {acc.connectedAt ? new Date(acc.connectedAt).toLocaleDateString() : "—"}
+                  Connected {new Date(acc.connectedAt).toLocaleDateString()}
                 </span>
               </li>
             ))}
           </ul>
         )}
 
-        <div className="connect-buttons">
-          {PLATFORMS.map((p) => (
-            <button
-              key={p.id}
-              type="button"
-              className={`connect-btn ${isConnected(p.id) ? "connected" : ""}`}
-              onClick={() => !isConnected(p.id) && handleConnect(p.id)}
-              disabled={connecting === p.id}
-            >
-              <span className="platform-icon">{p.icon}</span>
-              <span>{isConnected(p.id) ? `${p.name} ✓` : `Connect ${p.name}`}</span>
-            </button>
-          ))}
+        <div className="platform-buttons">
+          {PLATFORMS.map(({ id, name, icon: Icon }) => {
+            const connected = isConnected(id);
+            return (
+              <button
+                key={id}
+                type="button"
+                className="btn btn-secondary"
+                onClick={() => handleConnect(id)}
+                disabled={connecting !== null}
+              >
+                <Icon size={18} />
+                {connecting === id ? "Connecting…" : connected ? `${name} (connected)` : `Connect ${name}`}
+              </button>
+            );
+          })}
         </div>
-      </section>
+      </div>
 
-      <section className="section">
+      <div className="card">
         <h3>Filter rules</h3>
-        <p className="section-desc">
+        <p className="text-muted">
           Set keywords, date ranges, and engagement thresholds to customize what gets flagged.
         </p>
-        <p className="coming-soon">Filter rules UI coming soon.</p>
-      </section>
+        <p className="text-muted">Filter configuration coming soon.</p>
+      </div>
     </div>
   );
 }

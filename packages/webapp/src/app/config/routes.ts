@@ -17,6 +17,7 @@ export const ScrubedRoutesConfig = {
   scan: 'scan',
   results: 'results/:scanId',
   settings: 'settings',
+  oauthScrubedCallback: 'oauth/scrubed-callback',
 };
 
 export const RoutesConfig = {

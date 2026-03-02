@@ -1,5 +1,5 @@
 import { ReactNode } from "react";
-import "./Layout.css";
+import { BarChart3, Search, Settings, Trash2 } from "lucide-react";
 
 export type TabId = "dashboard" | "scan" | "results" | "settings";
 
@@ -9,43 +9,33 @@ interface LayoutProps {
   children: ReactNode;
 }
 
+const TABS: { id: TabId; label: string; icon: React.ComponentType<{ size?: number }> }[] = [
+  { id: "dashboard", label: "Dashboard", icon: BarChart3 },
+  { id: "scan", label: "Scan", icon: Search },
+  { id: "results", label: "Results", icon: Trash2 },
+  { id: "settings", label: "Settings", icon: Settings },
+];
+
 export function Layout({ activeTab, onTabChange, children }: LayoutProps) {
   return (
-    <div className="layout">
+    <div className="app-layout">
       <aside className="sidebar">
         <div className="sidebar-header">
           <h1 className="logo">Scrubed</h1>
           <p className="tagline">Clean your digital footprint</p>
         </div>
         <nav className="sidebar-nav">
-          <button
-            className={`nav-item ${activeTab === "dashboard" ? "active" : ""}`}
-            onClick={() => onTabChange("dashboard")}
-            type="button"
-          >
-            Dashboard
-          </button>
-          <button
-            className={`nav-item ${activeTab === "scan" ? "active" : ""}`}
-            onClick={() => onTabChange("scan")}
-            type="button"
-          >
-            Scan
-          </button>
-          <button
-            className={`nav-item ${activeTab === "results" ? "active" : ""}`}
-            onClick={() => onTabChange("results")}
-            type="button"
-          >
-            Results
-          </button>
-          <button
-            className={`nav-item ${activeTab === "settings" ? "active" : ""}`}
-            onClick={() => onTabChange("settings")}
-            type="button"
-          >
-            Settings
-          </button>
+          {TABS.map(({ id, label, icon: Icon }) => (
+            <button
+              key={id}
+              type="button"
+              className={`nav-item ${activeTab === id ? "active" : ""}`}
+              onClick={() => onTabChange(id)}
+            >
+              <Icon size={20} />
+              <span>{label}</span>
+            </button>
+          ))}
         </nav>
       </aside>
       <main className="main-content">{children}</main>

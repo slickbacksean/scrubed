@@ -19,7 +19,7 @@ class ScanType(DjangoObjectType):
     class Meta:
         model = models.Scan
         interfaces = (relay.Node,)
-        fields = ("id", "account", "status", "created_at", "completed_at")
+        fields = ("id", "account", "status", "created_at", "completed_at", "posts")
 
 
 class PostType(DjangoObjectType):
@@ -70,24 +70,40 @@ class StartScanMutation(graphene.Mutation):
 
 
 class ConnectAccountMutation(graphene.Mutation):
-    """Connect a social platform account. OAuth flow - stub for now."""
+    """Connect a social platform account. Exchanges OAuth code for tokens."""
 
     class Arguments:
         platform = graphene.String(required=True)
         oauth_code = graphene.String(required=True)
+        redirect_uri = graphene.String(required=False)
 
     account = graphene.Field(AccountType)
 
     @classmethod
-    def mutate(cls, root, info, platform, oauth_code):
-        # Stub: exchange oauth_code for tokens and create Account
-        # Each platform has different OAuth flow
+    def mutate(cls, root, info, platform, oauth_code, redirect_uri=None):
+        from django.conf import settings
+
+        from .services.oauth_exchange import exchange_oauth_code
+
         user = info.context.user
+        if not redirect_uri:
+            redirect_uri = getattr(
+                settings,
+                "SCRUBED_OAUTH_CALLBACK_URL",
+                "http://localhost:3000/en/oauth/scrubed-callback",
+            )
+
+        result = exchange_oauth_code(platform, oauth_code, redirect_uri)
+        if not result:
+            raise ValueError(f"Failed to connect {platform} account")
+
+        access_token, refresh_token, handle = result
         account = models.Account.objects.create(
             user=user,
             platform=platform,
-            handle=f"user_{user.id}",
-            access_token=oauth_code[:100],
+            handle=handle,
+            access_token=access_token[:500] if access_token else "",
+            refresh_token=refresh_token[:500] if refresh_token else "",
         )
         return ConnectAccountMutation(account=account)
 

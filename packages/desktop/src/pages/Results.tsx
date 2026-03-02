@@ -1,11 +1,9 @@
-import { useEffect, useState, useMemo } from "react";
-import { fetchScan } from "../api/scrubed";
-import { queueDeletions } from "../api/scrubed";
+import { useEffect, useState } from "react";
+import { fetchScan, queueDeletions } from "../api/scrubed";
 import type { Post } from "../api/scrubed";
-import "./Results.css";
 
 interface ResultsProps {
-  scanId?: string | null;
+  scanId: string | null;
 }
 
 export function Results({ scanId }: ResultsProps) {
@@ -14,56 +12,48 @@ export function Results({ scanId }: ResultsProps) {
   const [error, setError] = useState<string | null>(null);
   const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set());
   const [deleting, setDeleting] = useState(false);
-
-  const [keywordFilter, setKeywordFilter] = useState("");
+  const [keywords, setKeywords] = useState("");
+  const [engagementMin, setEngagementMin] = useState("");
   const [dateFrom, setDateFrom] = useState("");
   const [dateTo, setDateTo] = useState("");
-  const [engagementMin, setEngagementMin] = useState<number | "">("");
 
   useEffect(() => {
     if (!scanId) return;
-    let cancelled = false;
     setLoading(true);
     setError(null);
     fetchScan(scanId)
       .then((scan) => {
-        if (!cancelled && scan?.posts) setPosts(scan.posts);
+        setPosts(scan?.posts ?? []);
       })
       .catch((err) => {
-        if (!cancelled) setError(err instanceof Error ? err.message : "Failed to load results");
+        const msg = err instanceof Error ? err.message : "Failed to load results";
+        setError(
+          msg.includes("Network") || msg.includes("connection") || msg.includes("offline")
+            ? "You appear to be offline. Check your connection and try again."
+            : msg
+        );
       })
-      .finally(() => {
-        if (!cancelled) setLoading(false);
-      });
-    return () => {
-      cancelled = true;
-    };
+      .finally(() => setLoading(false));
   }, [scanId]);
 
-  const filteredPosts = useMemo(() => {
-    let result = [...posts];
-    if (keywordFilter.trim()) {
-      const kw = keywordFilter.toLowerCase().trim();
-      const terms = kw.split(",").map((t) => t.trim()).filter(Boolean);
-      if (terms.length > 0) {
-        result = result.filter((p) =>
-          terms.some((term) => p.text.toLowerCase().includes(term))
-        );
-      }
+  const filteredPosts = posts.filter((post) => {
+    if (keywords.trim()) {
+      const terms = keywords.toLowerCase().split(",").map((s) => s.trim()).filter(Boolean);
+      const text = post.text.toLowerCase();
+      if (!terms.some((t) => text.includes(t))) return false;
+    }
+    if (engagementMin !== "") {
+      const min = Number(engagementMin);
+      if (!Number.isNaN(min) && post.engagementCount < min) return false;
     }
     if (dateFrom) {
-      const from = new Date(dateFrom).getTime();
-      result = result.filter((p) => new Date(p.postedAt).getTime() >= from);
+      if (new Date(post.postedAt) < new Date(dateFrom)) return false;
     }
     if (dateTo) {
-      const to = new Date(dateTo).getTime();
-      result = result.filter((p) => new Date(p.postedAt).getTime() <= to);
+      if (new Date(post.postedAt) > new Date(dateTo)) return false;
     }
-    if (engagementMin !== "" && typeof engagementMin === "number") {
-      result = result.filter((p) => (p.engagementCount ?? 0) >= engagementMin);
-    }
-    return result;
-  }, [posts, keywordFilter, dateFrom, dateTo, engagementMin]);
+    return true;
+  });
 
   const toggleSelect = (id: string) => {
     setSelectedIds((prev) => {
@@ -83,19 +73,25 @@ export function Results({ scanId }: ResultsProps) {
   };
 
   const handleDeleteSelected = async () => {
-    if (selectedIds.size === 0) return;
+    const ids = Array.from(selectedIds);
+    if (ids.length === 0) return;
     setDeleting(true);
     setError(null);
     try {
-      const ok = await queueDeletions(Array.from(selectedIds));
+      const ok = await queueDeletions(ids);
       if (ok) {
-        setPosts((prev) => prev.filter((p) => !selectedIds.has(p.id)));
         setSelectedIds(new Set());
+        setPosts((prev) => prev.filter((p) => !ids.includes(p.id)));
       } else {
-        setError("Failed to queue deletions.");
+        setError("Failed to queue deletions");
       }
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Failed to delete");
+      const msg = err instanceof Error ? err.message : "Failed to delete";
+      setError(
+        msg.includes("Network") || msg.includes("connection") || msg.includes("offline")
+          ? "You appear to be offline. Check your connection and try again."
+          : msg
+      );
     } finally {
       setDeleting(false);
     }
@@ -103,120 +99,127 @@ export function Results({ scanId }: ResultsProps) {
 
   if (!scanId) {
     return (
-      <div className="results">
+      <div className="page">
         <h2>Scan results</h2>
-        <p className="empty-state">Run a scan first to see results here.</p>
+        <p className="text-muted">Run a scan first to see results here.</p>
       </div>
     );
   }
 
   if (loading) {
     return (
-      <div className="results">
+      <div className="page">
         <h2>Scan results</h2>
-        <p className="loading">Loading results…</p>
+        <p className="text-muted">Loading results…</p>
       </div>
     );
   }
 
   return (
-    <div className="results">
+    <div className="page">
       <h2>Scan results</h2>
-      <p className="subtitle">Preview posts flagged for deletion. Review and confirm before we remove anything.</p>
+      <p className="subtitle">
+        Preview posts flagged for deletion. Review and confirm before we remove anything.
+      </p>
 
       {error && (
-        <div className="error-banner">
+        <div className="alert alert-error" role="alert">
           {error}
         </div>
       )}
 
-      <div className="filters">
-        <div className="filter-row">
-          <label htmlFor="keywords">Keywords (comma-separated)</label>
-          <input
-            id="keywords"
-            type="text"
-            placeholder="e.g. politics, rant"
-            value={keywordFilter}
-            onChange={(e) => setKeywordFilter(e.target.value)}
-          />
-        </div>
-        <div className="filter-row">
-          <label htmlFor="date-from">From date</label>
-          <input
-            id="date-from"
-            type="date"
-            value={dateFrom}
-            onChange={(e) => setDateFrom(e.target.value)}
-          />
-        </div>
-        <div className="filter-row">
-          <label htmlFor="date-to">To date</label>
-          <input
-            id="date-to"
-            type="date"
-            value={dateTo}
-            onChange={(e) => setDateTo(e.target.value)}
-          />
-        </div>
-        <div className="filter-row">
-          <label htmlFor="engagement">Min engagement</label>
-          <input
-            id="engagement"
-            type="number"
-            min={0}
-            placeholder="0"
-            value={engagementMin}
-            onChange={(e) => {
-              const v = e.target.value;
-              setEngagementMin(v === "" ? "" : parseInt(v, 10));
-            }}
-          />
+      <div className="card filters-card">
+        <h3>Filters</h3>
+        <div className="filters-grid">
+          <div>
+            <label htmlFor="keywords">Keywords (comma-separated)</label>
+            <input
+              id="keywords"
+              type="text"
+              className="input"
+              value={keywords}
+              onChange={(e) => setKeywords(e.target.value)}
+              placeholder="e.g. politics, rant"
+            />
+          </div>
+          <div>
+            <label htmlFor="engagement">Min engagement</label>
+            <input
+              id="engagement"
+              type="number"
+              className="input"
+              value={engagementMin}
+              onChange={(e) => setEngagementMin(e.target.value)}
+              placeholder="0"
+            />
+          </div>
+          <div>
+            <label htmlFor="dateFrom">From date</label>
+            <input
+              id="dateFrom"
+              type="date"
+              className="input"
+              value={dateFrom}
+              onChange={(e) => setDateFrom(e.target.value)}
+            />
+          </div>
+          <div>
+            <label htmlFor="dateTo">To date</label>
+            <input
+              id="dateTo"
+              type="date"
+              className="input"
+              value={dateTo}
+              onChange={(e) => setDateTo(e.target.value)}
+            />
+          </div>
         </div>
       </div>
 
-      <div className="actions-bar">
-        <label className="checkbox-label">
-          <input
-            type="checkbox"
-            checked={filteredPosts.length > 0 && selectedIds.size === filteredPosts.length}
-            onChange={toggleSelectAll}
-          />
-          Select all
-        </label>
-        <button
-          type="button"
-          className="delete-btn"
-          onClick={handleDeleteSelected}
-          disabled={selectedIds.size === 0 || deleting}
-        >
-          {deleting ? "Deleting…" : `Delete selected (${selectedIds.size})`}
-        </button>
-      </div>
+      <div className="card">
+        <div className="results-header">
+          <label className="checkbox-label">
+            <input
+              type="checkbox"
+              checked={filteredPosts.length > 0 && selectedIds.size === filteredPosts.length}
+              onChange={toggleSelectAll}
+            />
+            Select all
+          </label>
+          <button
+            type="button"
+            className="btn btn-danger"
+            onClick={handleDeleteSelected}
+            disabled={selectedIds.size === 0 || deleting}
+          >
+            {deleting ? "Deleting…" : `Delete selected (${selectedIds.size})`}
+          </button>
+        </div>
 
-      <div className="post-list">
         {filteredPosts.length === 0 ? (
-          <p className="empty-state">No posts match your filters.</p>
+          <p className="text-muted">No posts match your filters.</p>
         ) : (
-          filteredPosts.map((post) => (
-            <div key={post.id} className="post-card">
-              <label className="post-checkbox">
-                <input
-                  type="checkbox"
-                  checked={selectedIds.has(post.id)}
-                  onChange={() => toggleSelect(post.id)}
-                />
-              </label>
-              <div className="post-content">
-                <p className="post-text">{post.text || "(no text)"}</p>
-                <div className="post-meta">
-                  <span>Risk: {typeof post.riskScore === "number" ? post.riskScore.toFixed(1) : "—"}</span>
-                  <span>Engagement: {post.engagementCount ?? 0}</span>
-                  <span>Posted: {post.postedAt ? new Date(post.postedAt).toLocaleDateString() : "—"}</span>
+          <ul className="post-list">
+            {filteredPosts.map((post) => (
+              <li key={post.id} className="post-item">
+                <label className="checkbox-label">
+                  <input
+                    type="checkbox"
+                    checked={selectedIds.has(post.id)}
+                    onChange={() => toggleSelect(post.id)}
+                  />
+                </label>
+                <div className="post-content">
+                  <p className="post-text">{post.text || "(no text)"}</p>
+                  <div className="post-meta">
+                    <span>Risk: {post.riskScore}</span>
+                    <span>Engagement: {post.engagementCount}</span>
+                    <span>{new Date(post.postedAt).toLocaleDateString()}</span>
+                  </div>
                 </div>
-              </div>
-            </div>
-          ))
+              </li>
+            ))}
+          </ul>
         )}
       </div>
     </div>

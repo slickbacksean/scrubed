@@ -39,6 +39,7 @@ import { Pricing } from '../routes/pricing';
 import { Results } from '../routes/results';
 import { Scan } from '../routes/scan';
 import { SettingsPage } from '../routes/settings';
+import { ScrubedOAuthCallback } from '../routes/oauth/scrubedCallback';
 import { LANG_PREFIX, RoutesConfig, TENANT_PREFIX } from './config/routes';
 import { LangLayoutRoute } from './providers/langLayoutRoute';
 import { ValidRoutesProviders } from './providers';
@@ -55,6 +56,7 @@ export const App = () => {
           <Route path={RoutesConfig.features} element={<Features />} />
           <Route path={RoutesConfig.howItWorks} element={<HowItWorks />} />
           <Route path={RoutesConfig.download} element={<Download />} />
+          <Route path={RoutesConfig.oauthScrubedCallback} element={<ScrubedOAuthCallback />} />
 
           <Route element={<AnonymousRoute />}>
             <Route path={RoutesConfig.signup} element={<Signup />} />

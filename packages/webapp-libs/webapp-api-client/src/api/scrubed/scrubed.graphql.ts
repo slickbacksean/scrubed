@@ -81,8 +81,8 @@ export const scrubedDeletionsQuery = gql(/* GraphQL */ `
  * @category graphql
  */
 export const connectScrubedAccountMutation = gql(/* GraphQL */ `
-  mutation connectScrubedAccountMutation($platform: String!, $oauthCode: String!) {
-    connectScrubedAccount(platform: $platform, oauthCode: $oauthCode) {
+  mutation connectScrubedAccountMutation($platform: String!, $oauthCode: String!, $redirectUri: String) {
+    connectScrubedAccount(platform: $platform, oauthCode: $oauthCode, redirectUri: $redirectUri) {
       account {
         id
         platform

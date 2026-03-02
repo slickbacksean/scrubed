@@ -34,13 +34,13 @@ export const Download = () => {
       <Helmet>
         <title>
           {intl.formatMessage({
-            defaultMessage: 'Download Scrubed for Desktop | Windows, macOS, Linux',
+            defaultMessage: 'Download Scrubed | Remove Old Social Media Posts Before HR Screens Your Profile',
             id: 'Download / page title',
           })}
         </title>
         <meta
           name="description"
-          content="Download Scrubed desktop app for Windows, macOS, and Linux. Clean your social media before HR reviews it. Secure sign-in with scrubed:// deep linking."
+          content="Download Scrubed desktop app for Windows, macOS, and Linux. Remove old social media posts that could cost you the job opportunity before HR and employers screen your profile. Secure sign-in with scrubed:// deep linking."
         />
       </Helmet>
 
@@ -52,7 +52,7 @@ export const Download = () => {
           </H1>
           <Paragraph className="mx-auto mt-4 max-w-2xl text-lg text-muted-foreground">
             <FormattedMessage
-              defaultMessage="Clean your social media before HR reviews it. Available for Windows, macOS, and Linux."
+              defaultMessage="Worried old posts could cost you the job? Clean your social media before HR screens your profile. Available for Windows, macOS, and Linux."
               id="Download / hero subtitle"
             />
           </Paragraph>
